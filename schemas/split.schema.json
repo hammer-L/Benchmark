@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "split.schema.json",
+  "type": "object",
+  "required": ["source_dataset", "episode_index", "task_index", "canonical_task", "episode_length", "split"],
+  "properties": {
+    "source_dataset": {"type": "string"},
+    "episode_index": {"type": "integer", "minimum": 0},
+    "task_index": {"type": "integer", "minimum": 0},
+    "canonical_task": {"type": "string"},
+    "episode_length": {"type": "integer", "minimum": 1},
+    "split": {"enum": ["train", "test", "val"]},
+    "representative_band": {"enum": ["short", "medium", "long", null]},
+    "source_video_ref": {"type": ["string", "null"]},
+    "video_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+  }
+}

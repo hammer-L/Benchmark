@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "video_evidence.schema.json",
+  "allOf": [{"$ref": "video_evidence_report.schema.json"}],
+  "type": "object",
+  "required": ["video_evidence_id", "source_dataset", "task_index", "episode_index", "episode_length", "length_band", "source_video_ref", "video_sha256", "input_mode", "api_provenance"],
+  "properties": {
+    "video_evidence_id": {"type": "string"},
+    "source_dataset": {"type": "string"},
+    "task_index": {"type": "integer"},
+    "episode_index": {"type": "integer"},
+    "episode_length": {"type": "integer", "minimum": 1},
+    "length_band": {"enum": ["short", "medium", "long"]},
+    "source_video_ref": {"type": "string"},
+    "video_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "input_mode": {"enum": ["video_mp4", "timestamped_frames"]},
+    "api_provenance": {"type": "object"}
+  }
+}

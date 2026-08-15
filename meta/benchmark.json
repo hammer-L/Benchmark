@@ -1,0 +1,54 @@
+{
+  "action_horizon": 8,
+  "api_base_url": "https://yunwu.ai/v1",
+  "build_status": "validated",
+  "capability_probe": {
+    "input_mode": "timestamped_frames",
+    "model": "gpt-5.6-terra-max",
+    "status": "probed"
+  },
+  "file_sha256": {
+    "anchors.jsonl": "473220a3b11454a0354c3b7012ad274b38008e86f8d7d444122867d557ee090b",
+    "language_bank.jsonl": "f4572d3db07c5d65f6e94dc7ff879bb12ae3fb5f354a37a020890d41170b81ae",
+    "quarantine.jsonl": "9cca1bfeccc63959023bd5428a4a6e421c01fab1a4f7ea7636f965304ec56fac",
+    "splits.jsonl": "e3f0876307b06b9faa460f9acb414e7ceb827fff3fcf9d49ea3fecb63ad168c4",
+    "video_evidence.jsonl": "2215d9eed23e428bf4394dbcbaba64e19c875995b3dbc5ef1c33d723c5e7a421"
+  },
+  "frame_fallback_count": 16,
+  "generation": {
+    "response_format": "json_object",
+    "temperature": 0
+  },
+  "model": "gpt-5.6-luna",
+  "prompt_version": "1.0.0",
+  "protocol_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "seed": 42,
+  "source_datasets": [
+    "libero_object_no_noops_1.0.0_lerobot",
+    "libero_goal_no_noops_1.0.0_lerobot",
+    "libero_spatial_no_noops_1.0.0_lerobot",
+    "libero_10_no_noops_1.0.0_lerobot"
+  ],
+  "source_summary": {
+    "episode_count": 1693,
+    "episodes_per_source": {
+      "libero_10_no_noops_1.0.0_lerobot": 379,
+      "libero_goal_no_noops_1.0.0_lerobot": 428,
+      "libero_object_no_noops_1.0.0_lerobot": 454,
+      "libero_spatial_no_noops_1.0.0_lerobot": 432
+    },
+    "task_count": 40
+  },
+  "split_allocation": "hamilton_largest_remainder",
+  "split_ratios": {
+    "test": 0.3,
+    "train": 0.6,
+    "val": 0.1
+  },
+  "split_tie_order": [
+    "train",
+    "test",
+    "val"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "quarantine.schema.json",
+  "type": "object",
+  "required": ["source_dataset", "task_index", "split", "failed_stage", "retry_count", "error", "video_evidence_ids"],
+  "properties": {
+    "source_dataset": {"type": "string"},
+    "task_index": {"type": "integer", "minimum": 0},
+    "split": {"enum": ["train", "test", "val"]},
+    "failed_stage": {"type": "string"},
+    "retry_count": {"type": "integer", "minimum": 0},
+    "error": {"type": ["object", "string", "array"]},
+    "video_evidence_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

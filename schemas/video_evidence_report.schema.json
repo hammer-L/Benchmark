@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "video_evidence_report.schema.json",
+  "title": "Blind video evidence report",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "observations",
+    "actual_behavior",
+    "state_changes",
+    "feasible_alternatives",
+    "phase_boundaries",
+    "uncertainties",
+    "confidence"
+  ],
+  "properties": {
+    "observations": {"type": "array", "items": {"type": "object"}},
+    "actual_behavior": {"type": "array", "items": {"type": "object"}},
+    "state_changes": {"type": "array", "items": {"type": "object"}},
+    "feasible_alternatives": {"type": "array", "items": {"type": "object"}},
+    "phase_boundaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approach_pre_interaction", "interaction_transport", "place_or_finalize"],
+      "properties": {
+        "approach_pre_interaction": {"$ref": "#/$defs/boundary"},
+        "interaction_transport": {"$ref": "#/$defs/boundary"},
+        "place_or_finalize": {"$ref": "#/$defs/boundary"}
+      }
+    },
+    "uncertainties": {"type": "array", "items": {"type": "object"}},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+  },
+  "$defs": {
+    "boundary": {
+      "oneOf": [
+        {"type": "number", "minimum": 0, "maximum": 1},
+        {
+          "type": "object",
+          "required": ["boundary"],
+          "properties": {
+            "boundary": {"type": "number", "minimum": 0, "maximum": 1},
+            "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+            "evidence": {"type": "string"}
+          }
+        }
+      ]
+    }
+  }
+}

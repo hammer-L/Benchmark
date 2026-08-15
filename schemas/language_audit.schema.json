@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "language_audit.schema.json",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["pass", "variant_verdicts", "reason_codes", "repair_constraints"],
+  "properties": {
+    "pass": {"type": "boolean"},
+    "variant_verdicts": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"type": "object"}},
+    "reason_codes": {"type": "array", "items": {"type": "string"}},
+    "repair_constraints": {"type": "array", "items": {"type": "string"}}
+  }
+}

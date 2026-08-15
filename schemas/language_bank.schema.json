@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "language_bank.schema.json",
+  "type": "object",
+  "required": ["language_group_id", "source_dataset", "task_index", "split", "canonical_task", "variants", "generation_provenance", "audit", "audit_provenance"],
+  "properties": {
+    "language_group_id": {"type": "string"},
+    "source_dataset": {"type": "string"},
+    "task_index": {"type": "integer"},
+    "split": {"enum": ["train", "test", "val"]},
+    "canonical_task": {"type": "string"},
+    "variants": {"$ref": "language_group.schema.json#/properties/variants"},
+    "generation_provenance": {"type": "object"},
+    "audit": {"$ref": "language_audit.schema.json"},
+    "audit_provenance": {"type": "object"}
+  }
+}

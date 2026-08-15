@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benchmark.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_version", "schema_version", "prompt_version", "seed", "source_datasets", "split_ratios", "action_horizon", "api_base_url", "model", "generation", "frame_fallback_count", "capability_probe", "build_status", "file_sha256"],
+  "properties": {
+    "protocol_version": {"const": "1.0.0"},
+    "schema_version": {"const": "1.0.0"},
+    "prompt_version": {"const": "1.0.0"},
+    "seed": {"const": 42},
+    "source_datasets": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true},
+    "source_summary": {"type": "object"},
+    "split_ratios": {"type": "object"},
+    "split_allocation": {"const": "hamilton_largest_remainder"},
+    "split_tie_order": {"const": ["train", "test", "val"]},
+    "action_horizon": {"const": 8},
+    "api_base_url": {"type": "string"},
+    "model": {"type": ["string", "null"]},
+    "generation": {"type": "object"},
+    "frame_fallback_count": {"const": 16},
+    "capability_probe": {"type": "object"},
+    "build_status": {"type": "string"},
+    "file_sha256": {"type": "object"}
+  }
+}

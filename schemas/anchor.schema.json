@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "anchor.schema.json",
+  "type": "object",
+  "required": ["source_dataset", "task_index", "episode_index", "split", "anchor_type", "anchor_step", "action_start", "action_end", "episode_length", "pair_id", "selection_method", "fallback", "video_evidence_ids"],
+  "properties": {
+    "anchor_type": {"enum": ["approach_pre_interaction", "interaction_transport", "place_or_finalize"]},
+    "anchor_step": {"type": "integer", "minimum": 0},
+    "action_start": {"type": "integer", "minimum": 0},
+    "action_end": {"type": "integer", "minimum": 8},
+    "pair_id": {"type": "string"},
+    "fallback": {"type": "boolean"},
+    "video_evidence_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}
